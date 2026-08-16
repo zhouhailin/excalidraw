@@ -9,6 +9,7 @@ import React from "react";
 import { isDevEnv } from "@excalidraw/common";
 
 import type { Theme } from "@excalidraw/element/types";
+import type { Platform } from "../git/types";
 
 import { LanguageList } from "../app-language/LanguageList";
 import { isExcalidrawPlusSignedUser } from "../app_constants";
@@ -21,6 +22,11 @@ export const AppMainMenu: React.FC<{
   isCollabEnabled: boolean;
   theme: Theme | "system";
   refresh: () => void;
+  isGitLoggedIn: boolean;
+  gitUsername: string | null;
+  onGitLogin: (platform: Platform) => void;
+  onGitLogout: () => void;
+  onGitRepoOpen: () => void;
 }> = React.memo((props) => {
   return (
     <MainMenu>
@@ -38,6 +44,38 @@ export const AppMainMenu: React.FC<{
       <MainMenu.DefaultItems.SearchMenu />
       <MainMenu.DefaultItems.Help />
       <MainMenu.DefaultItems.ClearCanvas />
+      <MainMenu.Separator />
+      {props.isGitLoggedIn ? (
+        <>
+          <MainMenu.Item
+            icon={undefined}
+            onSelect={() => props.onGitRepoOpen()}
+          >
+            从仓库打开...
+          </MainMenu.Item>
+          <MainMenu.Item
+            icon={undefined}
+            onSelect={() => props.onGitLogout()}
+          >
+            退出 Git ({props.gitUsername})
+          </MainMenu.Item>
+        </>
+      ) : (
+        <>
+          <MainMenu.Item
+            icon={undefined}
+            onSelect={() => props.onGitLogin("github")}
+          >
+            登录 GitHub
+          </MainMenu.Item>
+          <MainMenu.Item
+            icon={undefined}
+            onSelect={() => props.onGitLogin("gitee")}
+          >
+            登录 Gitee
+          </MainMenu.Item>
+        </>
+      )}
       <MainMenu.Separator />
       <MainMenu.ItemLink
         icon={ExcalLogo}

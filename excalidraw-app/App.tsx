@@ -149,6 +149,12 @@ import "./index.scss";
 import { ExcalidrawPlusPromoBanner } from "./components/ExcalidrawPlusPromoBanner";
 import { AppSidebar } from "./components/AppSidebar";
 
+import { useGitAuth } from "./components/GitLoginButton";
+import { GitRepoDialog } from "./components/GitRepoDialog";
+import { GitSyncStatus } from "./git/GitSyncStatus";
+import { useGitSync } from "./git/useGitSync";
+import { gitUserAtom, gitProviderAtom } from "./git/gitSyncState";
+
 import type { CollabAPI } from "./collab/Collab";
 
 polyfill();
@@ -383,6 +389,15 @@ const ExcalidrawWrapper = () => {
   const [langCode, setLangCode] = useAppLangCode();
 
   const editorInterface = useEditorInterface();
+
+  // Git sync
+  // ---------------------------------------------------------------------------
+  const { login: gitLogin, logout: gitLogout, isLoggedIn: isGitLoggedIn } =
+    useGitAuth();
+  const gitUser = useAtomValue(gitUserAtom);
+  const [gitProvider] = useAtom(gitProviderAtom);
+  const { sync: gitSync } = useGitSync(excalidrawAPI, gitProvider);
+  const [isGitRepoDialogOpen, setIsGitRepoDialogOpen] = useState(false);
 
   // initial state
   // ---------------------------------------------------------------------------
@@ -762,6 +777,9 @@ const ExcalidrawWrapper = () => {
         window.devicePixelRatio,
       );
     }
+
+    // Git sync
+    gitSync(elements, appState, files);
   };
 
   const [latestShareableLink, setLatestShareableLink] = useState<string | null>(
@@ -1033,6 +1051,11 @@ const ExcalidrawWrapper = () => {
           isCollabEnabled={!isCollabDisabled}
           theme={appTheme}
           refresh={() => forceRefresh((prev) => !prev)}
+          isGitLoggedIn={isGitLoggedIn}
+          gitUsername={gitUser?.login ?? null}
+          onGitLogin={gitLogin}
+          onGitLogout={gitLogout}
+          onGitRepoOpen={() => setIsGitRepoDialogOpen(true)}
         />
         <AppWelcomeScreen
           onCollabDialogOpen={onCollabDialogOpen}
@@ -1294,6 +1317,32 @@ const ExcalidrawWrapper = () => {
             appState={excalidrawAPI.getAppState()}
             scale={window.devicePixelRatio}
             ref={debugCanvasRef}
+          />
+        )}
+        <GitSyncStatus />
+        {isGitRepoDialogOpen && (
+          <GitRepoDialog
+            onClose={() => setIsGitRepoDialogOpen(false)}
+            onLoadFile={async (content: string, fileName: string) => {
+              if (!excalidrawAPI) {
+                return;
+              }
+              try {
+                const blob = new Blob([content], { type: "application/json" });
+                const data = await loadFromBlob(blob, excalidrawAPI.getAppState(), excalidrawAPI.getSceneElements());
+                excalidrawAPI.updateScene({
+                  elements: data.elements,
+                  appState: {
+                    ...excalidrawAPI.getAppState(),
+                    ...data.appState,
+                    name: fileName.replace(/\.excalidraw$/, ""),
+                  },
+                  captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+                });
+              } catch (error: any) {
+                setErrorMessage(error.message);
+              }
+            }}
           />
         )}
       </Excalidraw>
