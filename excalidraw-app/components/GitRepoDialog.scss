@@ -1,0 +1,95 @@
+.GitRepoDialog {
+  min-width: 400px;
+  max-width: 600px;
+
+  &__loading,
+  &__empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--color-gray-50);
+  }
+
+  &__error {
+    padding: 12px;
+    background: var(--color-danger-background);
+    color: var(--color-danger);
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  &__list {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid var(--color-gray-20);
+    border-radius: 4px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--color-gray-20);
+    gap: 12px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: var(--color-surface-hover);
+    }
+  }
+
+  &__item-name {
+    flex: 1;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--color-primary);
+    padding: 0;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__item-size {
+    font-size: 12px;
+    color: var(--color-gray-50);
+    white-space: nowrap;
+  }
+
+  &__item-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-gray-40);
+    font-size: 14px;
+    padding: 4px;
+
+    &:hover {
+      color: var(--color-danger);
+    }
+  }
+
+  &__actions {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__refresh {
+    padding: 6px 16px;
+    border: 1px solid var(--color-gray-30);
+    border-radius: 4px;
+    background: none;
+    cursor: pointer;
+    font-size: 13px;
+
+    &:hover {
+      background: var(--color-surface-hover);
+    }
+  }
+}
