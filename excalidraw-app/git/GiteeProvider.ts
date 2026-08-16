@@ -101,17 +101,14 @@ export class GiteeProvider implements GitProvider {
       this.repo = mapRepoInfo(giteeRepo);
     } catch (error: any) {
       if (error.status === 404) {
-        const giteeRepo = await this.request<GiteeRepoResponse>(
-          "/user/repos",
-          {
-            method: "POST",
-            body: JSON.stringify({
-              name: REPO_NAME,
-              private: true,
-              auto_init: true,
-            }),
-          },
-        );
+        const giteeRepo = await this.request<GiteeRepoResponse>("/user/repos", {
+          method: "POST",
+          body: JSON.stringify({
+            name: REPO_NAME,
+            private: true,
+            auto_init: true,
+          }),
+        });
         this.repo = mapRepoInfo(giteeRepo);
       } else {
         throw error;

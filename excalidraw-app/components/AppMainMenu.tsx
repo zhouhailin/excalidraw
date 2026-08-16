@@ -9,12 +9,13 @@ import React from "react";
 import { isDevEnv } from "@excalidraw/common";
 
 import type { Theme } from "@excalidraw/element/types";
-import type { Platform } from "../git/types";
 
 import { LanguageList } from "../app-language/LanguageList";
 import { isExcalidrawPlusSignedUser } from "../app_constants";
 
 import { saveDebugState } from "./DebugCanvas";
+
+import type { Platform } from "../git/types";
 
 export const AppMainMenu: React.FC<{
   onCollabDialogOpen: () => any;
@@ -53,10 +54,7 @@ export const AppMainMenu: React.FC<{
           >
             从仓库打开...
           </MainMenu.Item>
-          <MainMenu.Item
-            icon={undefined}
-            onSelect={() => props.onGitLogout()}
-          >
+          <MainMenu.Item icon={undefined} onSelect={() => props.onGitLogout()}>
             退出 Git ({props.gitUsername})
           </MainMenu.Item>
         </>

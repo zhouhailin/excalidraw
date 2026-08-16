@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
+
 import { useGitSync } from "../../git/useGitSync";
 import { Provider } from "../../app-jotai";
+
 import type { GitProvider } from "../../git/types";
 
 describe("useGitSync", () => {

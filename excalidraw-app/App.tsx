@@ -392,8 +392,11 @@ const ExcalidrawWrapper = () => {
 
   // Git sync
   // ---------------------------------------------------------------------------
-  const { login: gitLogin, logout: gitLogout, isLoggedIn: isGitLoggedIn } =
-    useGitAuth();
+  const {
+    login: gitLogin,
+    logout: gitLogout,
+    isLoggedIn: isGitLoggedIn,
+  } = useGitAuth();
   const gitUser = useAtomValue(gitUserAtom);
   const [gitProvider] = useAtom(gitProviderAtom);
   const { sync: gitSync } = useGitSync(excalidrawAPI, gitProvider);
@@ -1329,7 +1332,11 @@ const ExcalidrawWrapper = () => {
               }
               try {
                 const blob = new Blob([content], { type: "application/json" });
-                const data = await loadFromBlob(blob, excalidrawAPI.getAppState(), excalidrawAPI.getSceneElements());
+                const data = await loadFromBlob(
+                  blob,
+                  excalidrawAPI.getAppState(),
+                  excalidrawAPI.getSceneElements(),
+                );
                 excalidrawAPI.updateScene({
                   elements: data.elements,
                   appState: {

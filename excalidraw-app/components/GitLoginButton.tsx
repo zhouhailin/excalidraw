@@ -89,17 +89,17 @@ export function useGitAuth(): {
           storedToken.accessToken,
         );
         setProvider(provider);
-        provider.getUser().then(setUser).catch(() => clearToken());
+        provider
+          .getUser()
+          .then(setUser)
+          .catch(() => clearToken());
       }
     }
   }, [setProvider, setUser]);
 
-  const login = useCallback(
-    (platform: Platform) => {
-      initiateOAuth(platform);
-    },
-    [],
-  );
+  const login = useCallback((platform: Platform) => {
+    initiateOAuth(platform);
+  }, []);
 
   const logout = useCallback(() => {
     clearToken();

@@ -2,13 +2,17 @@ import { useCallback, useRef } from "react";
 
 import { serializeAsJSON } from "@excalidraw/excalidraw/data/json";
 
+import type {
+  ExcalidrawImperativeAPI,
+  BinaryFiles,
+} from "@excalidraw/excalidraw/types";
+import type { AppState } from "@excalidraw/excalidraw/types";
+import type { OrderedExcalidrawElement } from "@excalidraw/element/types";
+
 import { useAtom } from "../app-jotai";
 
 import { gitSyncStatusAtom } from "./gitSyncState";
 
-import type { ExcalidrawImperativeAPI, BinaryFiles } from "@excalidraw/excalidraw/types";
-import type { AppState } from "@excalidraw/excalidraw/types";
-import type { OrderedExcalidrawElement } from "@excalidraw/element/types";
 import type { GitProvider } from "./types";
 
 const GIT_SYNC_DEBOUNCE_MS = 2000;

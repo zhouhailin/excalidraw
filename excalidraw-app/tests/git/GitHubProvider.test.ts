@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+
 import { GitHubProvider } from "../../git/GitHubProvider";
 
 describe("GitHubProvider", () => {
@@ -99,28 +100,26 @@ describe("GitHubProvider", () => {
       };
 
       let callCount = 0;
-      global.fetch = vi
-        .fn()
-        .mockImplementation((url: string, options: any) => {
-          callCount++;
-          if (callCount === 1) {
-            // ensureRepo: get repo
-            return Promise.resolve({
-              ok: true,
-              json: () => Promise.resolve(mockRepo),
-            });
-          }
-          if (callCount === 2) {
-            // check file existence (404 = not found)
-            return Promise.resolve({ ok: false, status: 404 });
-          }
-          // create file
-          expect(options.method).toBe("PUT");
+      global.fetch = vi.fn().mockImplementation((url: string, options: any) => {
+        callCount++;
+        if (callCount === 1) {
+          // ensureRepo: get repo
           return Promise.resolve({
             ok: true,
-            json: () => Promise.resolve(commitResult),
+            json: () => Promise.resolve(mockRepo),
           });
+        }
+        if (callCount === 2) {
+          // check file existence (404 = not found)
+          return Promise.resolve({ ok: false, status: 404 });
+        }
+        // create file
+        expect(options.method).toBe("PUT");
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve(commitResult),
         });
+      });
 
       const result = await provider.commitAndPush(
         "test.excalidraw",

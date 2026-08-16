@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+
 import { createGitProvider } from "../../git/GitProviderFactory";
 import { GitHubProvider } from "../../git/GitHubProvider";
 import { GiteeProvider } from "../../git/GiteeProvider";

@@ -155,16 +155,13 @@ export class GitHubProvider implements GitProvider {
       `/repos/${repo.owner}/${repo.name}/contents/${path}`,
     );
 
-    await this.request(
-      `/repos/${repo.owner}/${repo.name}/contents/${path}`,
-      {
-        method: "DELETE",
-        body: JSON.stringify({
-          message: message || `Delete ${path}`,
-          sha: existing.sha,
-        }),
-      },
-    );
+    await this.request(`/repos/${repo.owner}/${repo.name}/contents/${path}`, {
+      method: "DELETE",
+      body: JSON.stringify({
+        message: message || `Delete ${path}`,
+        sha: existing.sha,
+      }),
+    });
   }
 
   async commitAndPush(

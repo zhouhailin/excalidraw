@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+
 import { GiteeProvider } from "../../git/GiteeProvider";
 
 describe("GiteeProvider", () => {
@@ -115,32 +116,30 @@ describe("GiteeProvider", () => {
       };
 
       let callCount = 0;
-      global.fetch = vi
-        .fn()
-        .mockImplementation((url: string, options: any) => {
-          callCount++;
-          if (callCount === 1) {
-            return Promise.resolve({
-              ok: true,
-              json: () => Promise.resolve(mockUser),
-            });
-          }
-          if (callCount === 2) {
-            return Promise.resolve({
-              ok: true,
-              json: () => Promise.resolve(mockRepo),
-            });
-          }
-          if (callCount === 3) {
-            // file not found
-            return Promise.resolve({ ok: false, status: 404 });
-          }
-          // create file
+      global.fetch = vi.fn().mockImplementation((url: string, options: any) => {
+        callCount++;
+        if (callCount === 1) {
           return Promise.resolve({
             ok: true,
-            json: () => Promise.resolve(commitResult),
+            json: () => Promise.resolve(mockUser),
           });
+        }
+        if (callCount === 2) {
+          return Promise.resolve({
+            ok: true,
+            json: () => Promise.resolve(mockRepo),
+          });
+        }
+        if (callCount === 3) {
+          // file not found
+          return Promise.resolve({ ok: false, status: 404 });
+        }
+        // create file
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve(commitResult),
         });
+      });
 
       const result = await provider.commitAndPush(
         "test.excalidraw",

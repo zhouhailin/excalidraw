@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
+
 import {
   storeToken,
   getStoredToken,
@@ -6,6 +7,7 @@ import {
   generateState,
   getAuthUrl,
 } from "../../git/oauth";
+
 import type { AuthToken } from "../../git/types";
 
 describe("oauth", () => {

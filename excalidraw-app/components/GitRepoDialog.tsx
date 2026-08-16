@@ -5,9 +5,9 @@ import { Dialog } from "@excalidraw/excalidraw/components/Dialog";
 import { useAtomValue } from "../app-jotai";
 import { gitProviderAtom } from "../git/gitSyncState";
 
-import type { FileEntry } from "../git/types";
-
 import "./GitRepoDialog.scss";
+
+import type { FileEntry } from "../git/types";
 
 export function GitRepoDialog({
   onClose,
