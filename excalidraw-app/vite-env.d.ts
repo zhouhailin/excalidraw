@@ -38,6 +38,11 @@ interface ImportMetaEnv {
 
   VITE_APP_GIT_SHA: string;
 
+  // Git Sync OAuth
+  VITE_APP_GITHUB_CLIENT_ID: string;
+  VITE_APP_GITEE_CLIENT_ID: string;
+  VITE_APP_GITEE_CLIENT_SECRET: string;
+
   MODE: string;
 
   DEV: string;
